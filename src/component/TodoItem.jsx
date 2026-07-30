@@ -1,18 +1,17 @@
 import DeleteTodo from "./DeleteTodo";
 import EditTodo from "./EditTodo";
 
-export default function TodoItem({name ,status}){
+export default function TodoItem({todo,statusHandler}){
     return (
       <>
         <li className="relative flex items-center justify-between px-2 py-6 border-b">
           <div>
             <input
               type="checkbox"
-              className=""
-              checked={status}
-              onChange={() => {}}
+              checked={todo.status}
+              onChange={() => {statusHandler(todo.id);}}
             />
-            <p className={`inline-block mt-1 ml-2 text-gray-600 ${status===true ? "line-through" :""}`}>{name}</p>
+            <p className={`inline-block mt-1 ml-2 text-gray-600 ${todo.status===true ? "line-through" :""}`}>{todo.name}</p>
           </div>
           <button
             type="button"

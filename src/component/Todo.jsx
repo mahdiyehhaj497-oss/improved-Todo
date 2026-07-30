@@ -16,12 +16,24 @@ export default function Todo() {
       
     } else {
       if (event.key === "Enter") {
-        let newTodo = { id: uuidv4(), name: event.target.value, status: false };
+        let newTodo = { id: uuidv4(), name:event.target.value, status: false };
         setTodos([...todos, newTodo]);
         event.target.value = "";
       }
     }
     
+  }
+
+
+  function statusHandler(todoId) {
+    let updateTodos = todos.map((item) => {
+      if (item.id === todoId) {
+        item.status = !item.status;
+        return item;
+      }
+      return item;
+    });
+    setTodos(updateTodos);
   }
   
     return (
@@ -39,10 +51,12 @@ export default function Todo() {
                   type="text"
                   placeholder="What needs to be done today?"
                   className="w-full px-2 py-3 border rounded outline-none border-grey-600"
-                  onKeyDown={()=>{addTodo()}}
+                  onKeyDown={() => {
+                    addTodo();
+                  }}
                 />
               </div>
-                        <TodoList todos={ todos} />
+              <TodoList todos={todos} statusHandler={statusHandler} />
             </div>
           </div>
         </div>
