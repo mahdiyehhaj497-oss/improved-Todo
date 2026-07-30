@@ -1,4 +1,4 @@
-export default function EditTodo() {
+export default function EditTodoIcon() {
     return (
       <>
         <svg

@@ -15,7 +15,7 @@ export default function Todo() {
     if (event.target.value ="") {
       
     } else {
-      if (event.key === "Enter") {
+      if (event.key == "Enter") {
         let newTodo = { id: uuidv4(), name:event.target.value, status: false };
         setTodos([...todos, newTodo]);
         event.target.value = "";
@@ -35,6 +35,13 @@ export default function Todo() {
     });
     setTodos(updateTodos);
   }
+
+  function removeHandler(todoId) {
+    let updated2=todos.filter((item) => {
+     return item.id !=todoId
+    })
+    setTodos(updated2)
+  }
   
     return (
       <>
@@ -43,7 +50,7 @@ export default function Todo() {
             <div className="w-full px-4 py-8 mx-auto shadow lg:w-2/4  bg-white">
               <div className="flex items-center mb-6">
                 <h1 className="mr-6 text-4xl font-bold text-blue-600">
-                  To-Do Project | Mahdiyeh smaily
+                  To-Do Project | Mahdiyeh smailiy
                 </h1>
               </div>
               <div className="relative">
@@ -52,11 +59,11 @@ export default function Todo() {
                   placeholder="What needs to be done today?"
                   className="w-full px-2 py-3 border rounded outline-none border-grey-600"
                   onKeyDown={() => {
-                    addTodo();
+                    addTodo(event);
                   }}
                 />
               </div>
-              <TodoList todos={todos} statusHandler={statusHandler} />
+              <TodoList todos={todos} statusHandler={statusHandler} removeHandler={removeHandler} />
             </div>
           </div>
         </div>
