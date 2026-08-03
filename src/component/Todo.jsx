@@ -42,6 +42,10 @@ export default function Todo() {
     })
     setTodos(updated2)
   }
+
+  function changeHandler() {
+    
+  }
   
     return (
       <>
