@@ -1,6 +1,6 @@
 import TodoItem from "./TodoItem";
 
-export default function TodoList({ todos, statusHandler, removeHandler }) {
+export default function TodoList({ todos, statusHandler, removeHandler, changeHandler }) {
   return (
     <>
       <ul className="list-reset">
@@ -10,6 +10,7 @@ export default function TodoList({ todos, statusHandler, removeHandler }) {
             todo={todo}
             statusHandler={statusHandler}
             removeHandler={removeHandler}
+            changeHandler={changeHandler}
           />
         ))}
       </ul>

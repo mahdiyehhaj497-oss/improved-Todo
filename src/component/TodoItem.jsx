@@ -2,8 +2,17 @@ import { useState } from "react";
 import DeleteTodo from "./DeleteTodoIcon";
 import EditTodo from "./EditTodoIcon";
 
-export default function TodoItem({ todo, statusHandler, removeHandler }) {
-  let[editeMode,setEditMode]=useState(false)
+export default function TodoItem({ todo, statusHandler, removeHandler, changeHandler }) {
+
+
+  function closeInput(event) {
+    if (event.key == "Enter") {
+      changeHandler(todo.id, event.target.value)
+      setEditMode(false)
+  }
+}
+
+  let [editeMode, setEditMode] = useState(false);
   return (
     <>
       {editeMode ? (
@@ -11,7 +20,7 @@ export default function TodoItem({ todo, statusHandler, removeHandler }) {
           type="text"
           className="w-full px-2 py-3 border rounded outline-none border-grey-600"
           defaultValue={todo.name}
-          onClick={()=>closeInput()}
+          onClick={() => closeInput()}
         />
       ) : (
         <li className="relative flex items-center justify-between px-2 py-6 border-b">
@@ -33,7 +42,7 @@ export default function TodoItem({ todo, statusHandler, removeHandler }) {
             type="button"
             className="absolute right-0 flex items-center space-x-1"
           >
-            <EditTodo setEditMode={setEditMode} />
+            <EditTodo setEditMode={setEditMode} changeHandler={changeHandler} />
             <DeleteTodo todo={todo} removeHandler={removeHandler} />
           </button>
         </li>

@@ -1,9 +1,11 @@
 import Todo from "./component/Todo";
-
+import {AppDataProvider} from "./component/NewContext"
 export default function App() {
   return (
     <>
-      <Todo/>
+      <AppDataProvider>
+        <Todo />
+      </AppDataProvider>
     </>
   );
 }

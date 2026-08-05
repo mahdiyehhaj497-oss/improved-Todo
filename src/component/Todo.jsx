@@ -1,51 +1,10 @@
 import { useState } from "react";
 import TodoList from "./TodoList";
-import { v4 as uuidv4 } from "uuid";
+
 
 export default function Todo() {
 
-    const [todos, setTodos] = useState([
-      { id: uuidv4(), name: "Eating breakfast", status: false },
-    { id: uuidv4(), name: "goning to gym", status: true },
-      {id: uuidv4(), name: "biking in mountain", status: false },
-    ]);
   
-  function addTodo() {
-
-    if (event.target.value ="") {
-      
-    } else {
-      if (event.key == "Enter") {
-        let newTodo = { id: uuidv4(), name:event.target.value, status: false };
-        setTodos([...todos, newTodo]);
-        event.target.value = "";
-      }
-    }
-    
-  }
-
-
-  function statusHandler(todoId) {
-    let updateTodos = todos.map((item) => {
-      if (item.id === todoId) {
-        item.status = !item.status;
-        return item;
-      }
-      return item;
-    });
-    setTodos(updateTodos);
-  }
-
-  function removeHandler(todoId) {
-    let updated2=todos.filter((item) => {
-     return item.id !=todoId
-    })
-    setTodos(updated2)
-  }
-
-  function changeHandler() {
-    
-  }
   
     return (
       <>
@@ -67,7 +26,7 @@ export default function Todo() {
                   }}
                 />
               </div>
-              <TodoList todos={todos} statusHandler={statusHandler} removeHandler={removeHandler} />
+              <TodoList todos={todos} statusHandler={statusHandler} removeHandler={removeHandler} changeHandler={changeHandler} />
             </div>
           </div>
         </div>
