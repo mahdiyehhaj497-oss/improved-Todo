@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import TodoList from "./TodoList";
+import { NewContext } from "./NewContext";
 
 
 export default function Todo() {
-
   
-  
+let {addTodo}=useContext(NewContext)
     return (
       <>
         <div className="bg-gray-100">
@@ -26,7 +26,7 @@ export default function Todo() {
                   }}
                 />
               </div>
-              <TodoList todos={todos} statusHandler={statusHandler} removeHandler={removeHandler} changeHandler={changeHandler} />
+              <TodoList/>
             </div>
           </div>
         </div>

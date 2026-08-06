@@ -1,5 +1,8 @@
-export default function DeleteTodoIcon({todo, removeHandler }) {
+import { useContext } from "react";
+import { NewContext } from "./NewContext";
 
+export default function DeleteTodoIcon({todo}) {
+ let {removeHandler}=useContext(NewContext)
 
   return (
     <>

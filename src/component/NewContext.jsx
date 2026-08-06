@@ -2,9 +2,9 @@ import { createContext, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 
-export let NewContext = createContext({children})
+export let NewContext = createContext()
 
-export default function AppDataProvider() {
+export default function AppDataProvider({children}) {
       const [todos, setTodos] = useState([
         { id: uuidv4(), name: "Eating breakfast", status: false },
         { id: uuidv4(), name: "goning to gym", status: true },
@@ -56,7 +56,7 @@ export default function AppDataProvider() {
     }
     
     return (
-        <NewContext.Provider value={{toods,addTodo,statusHandler,removeHandler,changeHandler}}>
+        <NewContext.Provider value={{todos,addTodo,statusHandler,removeHandler,changeHandler}}>
 {children}
         </NewContext.Provider>
     )

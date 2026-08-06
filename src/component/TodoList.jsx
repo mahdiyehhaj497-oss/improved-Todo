@@ -1,6 +1,10 @@
+import { useContext } from "react";
 import TodoItem from "./TodoItem";
+import { NewContext } from "./NewContext";
 
-export default function TodoList({ todos, statusHandler, removeHandler, changeHandler }) {
+export default function TodoList() {
+
+  let {todos}=useContext(NewContext)
   return (
     <>
       <ul className="list-reset">
@@ -8,9 +12,7 @@ export default function TodoList({ todos, statusHandler, removeHandler, changeHa
           <TodoItem
             key={index}
             todo={todo}
-            statusHandler={statusHandler}
-            removeHandler={removeHandler}
-            changeHandler={changeHandler}
+           
           />
         ))}
       </ul>
